@@ -2844,4 +2844,6 @@
     <string name="aura_background">Aura</string>
     <string name="aura_strength">Intensitas aura</string>
     <string name="aura_speed">Kecepatan aura</string>
+    <string name="sing_mode">Nyanyi</string>
+    <string name="vocal_volume">Suara vokal</string>
 </resources>

@@ -84,7 +84,7 @@ internal class SilenceSkippingSupport(
                 return pitchSafeAudioSink(
                     context,
                     enableAudioOutputPlaybackParams,
-                    playoutTracker.wrap(musicAudioProcessorChain(equalizer, *extraProcessors, detector)),
+                    playoutTracker.wrap(musicAudioProcessorChain(VocalReducerAudioProcessor(), equalizer, *extraProcessors, detector)),
                     outputProvider = {
                         playoutTracker.wrap(
                             audioPositionDiagnostics.wrap(

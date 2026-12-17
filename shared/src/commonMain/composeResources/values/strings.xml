@@ -14,6 +14,8 @@
     <string name="aura_background">Aura</string>
     <string name="aura_strength">Aura intensity</string>
     <string name="aura_speed">Aura speed</string>
+    <string name="sing_mode">Sing</string>
+    <string name="vocal_volume">Vocal volume</string>
     <string name="account_menu_license" translatable="false">GPL-3.0 MetrolistGroup</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->

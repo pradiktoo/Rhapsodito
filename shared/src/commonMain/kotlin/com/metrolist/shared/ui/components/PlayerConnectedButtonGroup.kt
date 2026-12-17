@@ -20,6 +20,13 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.window.Popup
+import com.metrolist.shared.playback.SingMode
+import com.metrolist.shared.ui.player.SingVocalSlider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +41,7 @@ import com.metrolist.shared.generated.resources.cast
 import com.metrolist.shared.generated.resources.device_connect_title
 import com.metrolist.shared.generated.resources.fullscreen
 import com.metrolist.shared.generated.resources.lyrics
+import com.metrolist.shared.generated.resources.sing_mode
 import com.metrolist.shared.generated.resources.queue
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.sleep_timer
@@ -83,6 +91,7 @@ fun PlayerConnectedButtonGroup(
 ) {
     val iconSize = if (compact) 20.dp else 24.dp
     val buttonWidth = playerGroupButtonWidth(touchTarget)
+    val singActive by SingMode.active.collectAsState()
 
     val actions =
         listOfNotNull(
@@ -115,6 +124,21 @@ fun PlayerConnectedButtonGroup(
                     contentDescription = stringResource(Res.string.lyrics),
                     onClick = it,
                     checked = isLyricsActive,
+                )
+            },
+            onLyricsClick?.let { openLyrics ->
+                PlayerControlAction(
+                    icon = MetrolistIcons.Rounded.Mic,
+                    contentDescription = stringResource(Res.string.sing_mode),
+                    onClick = {
+                        if (singActive) {
+                            SingMode.close()
+                        } else {
+                            SingMode.open()
+                            if (!isLyricsActive) openLyrics()
+                        }
+                    },
+                    checked = singActive,
                 )
             },
             onRepeatClick?.let {
@@ -174,6 +198,13 @@ fun PlayerConnectedButtonGroup(
         )
 
     if (actions.isEmpty()) return
+
+    if (singActive) {
+        val lift = with(LocalDensity.current) { (touchTarget + 64.dp).roundToPx() }
+        Popup(alignment = Alignment.TopCenter, offset = IntOffset(0, -lift)) {
+            SingVocalSlider()
+        }
+    }
 
     ButtonGroup(
         overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
